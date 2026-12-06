@@ -20,7 +20,7 @@ inner = the element's own radius      once padding > outer
 
 - `outer − padding` keeps both curves on one centre.
 - The floor stops small radii going sharp: never under half the outer
-  radius, and never under 2px — unless the parent itself is under 2px, so a
+  radius, and never under 2px, unless the parent itself is under 2px, so a
   square parent keeps a square child.
 - Once the padding is bigger than the outer radius the corners no longer
   read as a pair; leave the child's own radius alone.
