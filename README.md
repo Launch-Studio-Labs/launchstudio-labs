@@ -85,3 +85,29 @@ recordings" end to end) and `scan.md`.
 
 The glow is [Voice Glow](https://libraries.dev/voice) by Jakub Antalik, MIT
 License, Copyright (c) 2026 Jakub Antalik — see `THIRD_PARTY_NOTICES.md`.
+
+## Playground experiments
+
+Components we are trying out and will probably never ship live in the
+unlisted playground, at `/playground/experiments` (the index) and
+`/playground/experiments/<id>`. They are noindex and are not part of the
+docs, the docs sidebar, `registry.json`, `public/r` or `skills`.
+
+To add one: put it in `components/experiments/<id>/` (its assets in
+`public/experiments/<id>/`), then add an entry to
+`components/experiments/registry.ts` (id, title, description, date added,
+status, component). That gives it a sidebar link, an index row and a route.
+
+The first experiment is the Image Cropper. Its AI fill calls
+`app/api/image-fill/route.server.ts` (server build only; the static preview
+has no server, so the demo uses a stand-in fill). The route is off by
+default and spends OpenAI credits when on:
+
+- `IMAGE_FILL_ENABLED=1` and `OPENAI_API_KEY`: both needed, else 503.
+- `IMAGE_FILL_PER_HOUR` (default 10 per IP) and `IMAGE_FILL_PER_DAY`
+  (default 50 in all): in-memory, per server instance, else 429.
+- `OPENAI_IMAGE_MODEL` (default `gpt-image-2`), `OPENAI_IMAGE_QUALITY`
+  (default `low`).
+
+Only same-origin requests are accepted (403 otherwise). Whenever the route
+says no, the demo falls back to the stand-in.

@@ -69,6 +69,19 @@ and never leans on the page around it:
 The playground is unlisted: no nav links to it, and it asks search engines to
 keep out.
 
+### Experiments
+
+Components we are trying out and will probably never ship are experiments,
+not demos. Each lives in `components/experiments/<id>/` (assets in
+`public/experiments/<id>/`) and is listed in
+`components/experiments/registry.ts`; that entry gives it
+`/playground/experiments/<id>`, a sidebar link and a row on the
+`/playground/experiments` index, all labelled "Experimental, not shipped".
+An experiment never gets a docs page, an entry in `app/(docs)/pages.ts`, a
+`registry.json` item, a `public/r` file or a skill, and a docs page never
+imports from `components/experiments`. Shipping one means moving it out:
+into `components/ui` and `components/demos`, with a docs page.
+
 <!-- BEGIN:nextjs-agent-rules -->
 # This is NOT the Next.js you know
 
