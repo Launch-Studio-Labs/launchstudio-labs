@@ -51,6 +51,26 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  // Experiments are never shipped (AGENTS.md › Experiments): nothing the site
+  // publishes may import them. Only the playground does.
+  {
+    files: ["{app,components,lib,hooks}/**/*.{ts,tsx}"],
+    ignores: ["app/playground/**", "components/experiments/**", "components/playground-*.tsx"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@/components/experiments", "@/components/experiments/*"],
+              message:
+                "Experiments stay in the playground. Ship it first: move it into components/ui and components/demos.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   {
     files: ["hooks/use-mobile.ts"],
     rules: {
