@@ -30,3 +30,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Image Cropper experiment photo
+
+`public/experiments/image-cropper/fjord-wide.jpg` and
+`public/experiments/image-cropper/fjord.jpg` (a crop of it), used by the
+Image Cropper playground experiment, are a photo by Alexey Topolyanskiy
+(https://unsplash.com/photos/-oWyJoSqBRM), used under the Unsplash License
+(https://unsplash.com/license). They are not part of any registry item.
