@@ -609,10 +609,10 @@ export function VoicePlayer({
         disabled={!ready}
         aria-label={playing ? labels.pause : labels.play}
         className={cn(
-          "relative inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-background text-foreground shadow-xs ring-1 ring-foreground/10 outline-none",
+          "relative inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-background text-foreground shadow-xs ring-1 ring-foreground/10 outline-offset-2 outline-foreground",
           "before:absolute before:-inset-1 before:rounded-full before:content-[''] pointer-coarse:before:-inset-2",
           "transition-[box-shadow,scale] duration-150 ease-out active:scale-[0.94]",
-          "hover:ring-foreground/20 focus-visible:ring-3 focus-visible:ring-ring/40",
+          "hover:ring-foreground/20 focus-visible:outline-2",
           "disabled:cursor-default disabled:text-muted-foreground disabled:active:scale-100"
         )}
       >
@@ -643,10 +643,10 @@ export function VoicePlayer({
         onPointerCancel={onPointerUp}
         onKeyDown={onKeyDown}
         className={cn(
-          "relative h-7 min-w-0 flex-1 cursor-pointer rounded-sm outline-none select-none",
+          "relative h-7 min-w-0 flex-1 cursor-pointer rounded-sm outline-offset-2 outline-foreground select-none",
           // Vertical swipes still scroll the page; horizontal ones scrub.
           "touch-pan-y",
-          "focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:ring-offset-2",
+          "focus-visible:outline-2",
           !ready && "cursor-default"
         )}
       >

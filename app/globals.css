@@ -30,6 +30,8 @@
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-in-range: var(--in-range);
+  --color-in-range-text: var(--in-range-text);
+  --color-switch-off: var(--switch-off);
 
   /* Morphing on screen wants acceleration at both ends, and the built-in
        curves are too weak to read as intentional. */
@@ -102,7 +104,9 @@
   --secondary: #f0efee;
   --secondary-foreground: oklch(0.205 0 0);
   --muted: #f2f0ed;
-  --muted-foreground: oklch(0.556 0 0);
+  /* 0.53, not shadcn's 0.556: that measured 4.498:1 on the substrate and
+     4.16:1 on muted. This is 5.0:1 and 4.6:1, so body copy passes 4.5:1. */
+  --muted-foreground: oklch(0.53 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
@@ -110,8 +114,17 @@
   --input: #eeebe7;
 
   /* The measure that reads well — the one accent on the page. */
-  --in-range: #1bac60;
-  --ring: oklch(0.708 0 0);
+  /* Two strengths of one green. The band and icons are graphics, so they
+     need 3:1: #00a54c is 3.1:1 on the substrate. Text needs 4.5:1:
+     #00833b is 4.6:1. (#1bac60, the first pick, was 2.8:1.) */
+  --in-range: #00a54c;
+  --in-range-text: #00833b;
+  /* An off switch's track, as light as it can go: the lightest gray that
+     still reaches 3:1 on the substrate (3.03:1), and 3.2:1 against the
+     white thumb. */
+  --switch-off: #909090;
+  /* 0.6, not 0.708: a focus border has to reach 3:1 on the substrate. */
+  --ring: oklch(0.6 0 0);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -125,7 +138,7 @@
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-ring: oklch(0.6 0 0);
 }
 
 .dark {
@@ -274,6 +287,16 @@
   [data-enter-animations="off"] .labs-enter {
     opacity: 1;
     animation: none;
+  }
+  /* Asked for less motion: the content is simply there. */
+  @media (prefers-reduced-motion: reduce) {
+    .labs-enter {
+      opacity: 1;
+      animation: none;
+    }
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 

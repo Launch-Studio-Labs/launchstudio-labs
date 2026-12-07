@@ -1,5 +1,6 @@
 import type { ComponentType } from "react"
 
+import { AccessibilityDemo } from "@/components/demos/accessibility-demo"
 import { BodyCopyDemo } from "@/components/demos/body-copy-demo"
 import { ConcentricRadiiDemo } from "@/components/demos/concentric-radii-demo"
 import { MeasureDemo } from "@/components/demos/measure-demo"
@@ -38,6 +39,11 @@ export const demos: Demo[] = [
     id: "concentric-radii",
     title: "Concentric radii",
     component: ConcentricRadiiDemo,
+  },
+  {
+    id: "accessibility",
+    title: "Accessibility",
+    component: AccessibilityDemo,
   },
 ]
 

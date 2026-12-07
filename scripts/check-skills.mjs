@@ -1,4 +1,5 @@
-// Agent skill files stay plain (DESIGN.md › Copy): no emoji, no `---` rule
+// Agent skill files stay plain (DESIGN.md › Copy): no emoji (bar the three
+// importance circles), no `---` rule
 // outside the frontmatter, no blockquotes, no em or en dashes. Run by
 // `pnpm lint`.
 import { readdirSync, readFileSync, statSync } from "node:fs"
@@ -6,6 +7,9 @@ import { join } from "node:path"
 
 const ROOT = "skills"
 const EMOJI = /\p{Extended_Pictographic}/u
+// The one exception: the three importance circles in a review table, always
+// written with their word beside them (DESIGN.md › Copy).
+const ALLOWED_EMOJI = /[\u{1F534}\u{1F7E1}\u{26AA}]/gu
 const DASH = /[\u2013\u2014]/
 
 function files(dir) {
@@ -25,7 +29,7 @@ for (const file of files(ROOT)) {
   lines.forEach((line, index) => {
     if (/^\s*(```|~~~)/.test(line)) fence = !fence
     const where = `${file}:${index + 1}`
-    if (EMOJI.test(line)) problems.push(`${where}  emoji`)
+    if (EMOJI.test(line.replace(ALLOWED_EMOJI, ""))) problems.push(`${where}  emoji`)
     if (DASH.test(line)) problems.push(`${where}  em/en dash`)
     if (fence) return // code samples may contain `>` and `---`
     if (index > frontmatterEnd && /^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) {

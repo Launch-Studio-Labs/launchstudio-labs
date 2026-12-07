@@ -10,6 +10,7 @@ function Slider({
   min = 0,
   max = 100,
   thumbLabel,
+  "aria-label": ariaLabel,
   ...props
 }: SliderPrimitive.Root.Props & {
   /** Renders the current value inside the thumb, which widens to fit it. */
@@ -46,8 +47,12 @@ function Slider({
           <SliderPrimitive.Thumb
             data-slot="slider-thumb"
             key={index}
+            /* The name goes on the thumb, which holds the real slider input.
+               On the root it would name the group and leave the control a
+               screen reader lands on without one. */
+            aria-label={ariaLabel}
             className={cn(
-              "shrink-0 rounded-full bg-white shadow-md ring-1 ring-black/10 transition-[color,box-shadow,background-color] select-none not-dark:bg-clip-padding hover:ring-4 hover:ring-ring/30 focus-visible:ring-4 focus-visible:ring-ring/30 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50",
+              "shrink-0 rounded-full bg-white shadow-md ring-1 ring-black/10 outline-offset-2 outline-foreground transition-[color,box-shadow,background-color] select-none not-dark:bg-clip-padding hover:ring-4 hover:ring-ring/30 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-50",
               thumbLabel
                 ? "flex h-6 items-center justify-center px-2.5"
                 : "block h-4 w-6 data-vertical:h-6 data-vertical:w-4"

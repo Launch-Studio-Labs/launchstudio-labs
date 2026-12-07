@@ -38,13 +38,18 @@ Other rules that hold across pages:
 
 A docs page is named once, in `app/(docs)/pages.ts`. That entry is the source
 of truth: `PageHeader` takes the route and prints the title from the list, the
-sidebar is built from the same list, and the document title is `docsTitle()` of
-it. Adding a page means adding it there — and renaming one means editing one
-string, not three.
+top nav (`components/app-nav.tsx`) is built from the same list, and the
+document title is `docsTitle()` of it. Adding a page means adding it there — and
+renaming one means editing one string, not three.
+
+The nav bar is as wide as the reading column, so it shows each page's short
+`nav` name from that entry rather than its full title. A page with
+`listed: false` stays out of the nav and off the root redirect until it is
+ready; its route still works.
 
 Only `PageHeader` renders an `<h1>`: a raw `<h1>` anywhere else in `app/` or
 `components/` is a lint error, so a headline can't say something different from
-the sidebar. `PageHeader` also owns the headline's size (24px); a page passes an
+the page list. `PageHeader` also owns the headline's size (24px); a page passes an
 `action` for something beside it, never a size.
 
 ## Demos and the playground

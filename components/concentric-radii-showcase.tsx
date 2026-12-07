@@ -12,11 +12,11 @@ import {
   ScribbledFormula,
   type Scribble,
 } from "@/components/docs/scribbled-formula"
-import { CopyPromptButton } from "@/components/docs/copy-button"
+import { JumpButton } from "@/components/docs/jump-button"
 import { PromptCard } from "@/components/docs/prompt-card"
 import { Section } from "@/components/docs/section"
 import { Steps } from "@/components/docs/steps"
-import { PageHeader } from "@/components/page-header"
+import { PageIntro } from "@/components/page-header"
 import { Prose } from "@/components/prose"
 import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -31,7 +31,9 @@ const BREAK = [
   "The math is right. It just looks wrong. The easiest fix is to keep the math and just **never let the inner corner go sharp while the outer one is curved**.",
 ]
 
-const RULE_LEAD = ["So we keep the concentric value and just **put a floor under it:**"]
+const RULE_LEAD = [
+  "So we keep the concentric value and just **put a floor under it:**",
+]
 
 /**
  * The margin notes on the rule. Positions are px from the top-left of the term
@@ -122,17 +124,14 @@ export function ConcentricRadiiShowcase({ skill }: { skill: string }) {
 
   return (
     <>
-      <PageHeader
+      <PageIntro
         href="/concentric-radii"
-        action={
-          <CopyPromptButton prompt={prompt} variant="secondary">
-            Add with a prompt
-          </CopyPromptButton>
-        }
-      />
+        action={<JumpButton href="#installation">Get the prompt</JumpButton>}
+      >
+        <Prose paragraphs={INTRO} />
+      </PageIntro>
 
       <div className="labs-enter labs-enter-delay-2 flex flex-col gap-6">
-        <Prose paragraphs={INTRO} />
         <HandFormula className="px-2 [word-spacing:4px]">
           <HandFormulaLine>
             <HandTerm term="inner">inner</HandTerm> ={" "}
@@ -183,7 +182,11 @@ export function ConcentricRadiiShowcase({ skill }: { skill: string }) {
         </ScribbledFormula>
       </div>
 
-      <Section title="Installation" className="labs-enter labs-enter-delay-3">
+      <Section
+        id="installation"
+        title="Installation"
+        className="labs-enter labs-enter-delay-3"
+      >
         {/* The skill first: the agent works out how the project styles and
             adds the utility there. The other two tabs are for doing it by
             hand. */}

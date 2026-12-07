@@ -502,7 +502,9 @@ export function DictationInput({
     blob: Blob
     durationMs: number
   } | null>(null)
-  const [sendProblem, setSendProblem] = useState<DictationInputProblem | null>(null)
+  const [sendProblem, setSendProblem] = useState<DictationInputProblem | null>(
+    null
+  )
   const [announcement, setAnnouncement] = useState("")
   const [noteSpace, setNoteSpace] = useState(0)
 
@@ -1232,11 +1234,11 @@ function FieldVisual({
 }
 
 const CORNER_BUTTON = cn(
-  "relative inline-flex size-7 items-center justify-center rounded-[var(--voice-button-radius,9999px)] outline-none",
+  "relative inline-flex size-7 items-center justify-center rounded-[var(--voice-button-radius,9999px)] outline-offset-2 outline-foreground",
   // Hit area: 36px with a pointer, 44px on touch.
   "before:absolute before:-inset-1 before:rounded-[inherit] before:content-[''] pointer-coarse:before:-inset-2",
   "transition-[background-color,color,box-shadow,scale,opacity] duration-150 ease-out active:scale-[0.94]",
-  "focus-visible:ring-3 focus-visible:ring-ring/40",
+  "focus-visible:outline-2",
   "disabled:cursor-default disabled:active:scale-100 aria-disabled:cursor-default aria-disabled:active:scale-100"
 )
 
@@ -1245,7 +1247,7 @@ const REST_BUTTON =
   "bg-card text-muted-foreground shadow-[0_0_0_1px_rgba(0,0,0,0.07),0_1px_2px_rgba(0,0,0,0.06)] hover:text-foreground hover:shadow-[0_0_0_1px_rgba(0,0,0,0.12),0_1px_3px_rgba(0,0,0,0.08)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)] dark:hover:shadow-[0_0_0_1px_rgba(255,255,255,0.18)]"
 
 const TEXT_BUTTON =
-  "rounded-md px-1.5 py-1 text-xs font-semibold text-foreground transition-colors outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-ring/30"
+  "rounded-md px-1.5 py-1 text-xs font-semibold text-foreground transition-colors outline-offset-2 outline-foreground hover:bg-foreground/5 focus-visible:outline-2"
 
 /**
  * Replaces the mic once there's a recording. Deleting a recording someone
@@ -1347,7 +1349,7 @@ function MicMenu({
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger
         aria-label={`${labels.chooseMic}: ${current}`}
-        className="-mr-1.5 flex min-w-0 items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-muted-foreground transition-colors outline-none hover:bg-foreground/5 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30 data-popup-open:bg-foreground/5 data-popup-open:text-foreground"
+        className="-mr-1.5 flex min-w-0 items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-muted-foreground outline-offset-2 outline-foreground transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:outline-2 data-popup-open:bg-foreground/5 data-popup-open:text-foreground"
       >
         <MicrophoneIcon
           className="size-3 shrink-0"
