@@ -118,10 +118,20 @@ breaking them fails `pnpm lint` or `pnpm typecheck`.
 
 - **"On This Page" (`components/docs-toc.tsx`) shows on pages with two or more
   section headings, from `xl`, 24px from the right edge of the screen. On
-  those pages the content column centres between the sidebar and the list.**
+  those pages the top bar and the content column centre between the screen's
+  left edge and the list.**
   Why: the list belongs at the screen's edge, and with it there the column
   looked off-centre.
   <!-- 2026-11-24: "on the right side of the page for each page with 2+ headings" · "has to be all the way on the right of the screen" · "is the main content not centered since we added the table of contents?" → "yep lets do that" -->
+
+- **No sidebar. The docs have one top bar (`components/app-nav.tsx`), exactly
+  as wide as the reading column: the Launch Studio logo with "Labs" in the
+  hand font on the left, the pages on the right. The current page is marked
+  with a pencil underline, not color alone.**
+  Why: with only a few pages ready, a sidebar was more frame than content;
+  one bar on the column's own edges keeps everything "nicely aligned in the
+  middle and clean."
+  <!-- 2026-12-07: "completely removed the left sidebar and have just like a top nav bar with the Launch Studio logo, and it's going to be the same size as the main body container" · "labs written next to it in … our handwritten font" -->
 
 - **Tables, API tables included, stay at the content measure. They never
   break out of the column.**
@@ -176,7 +186,10 @@ breaking them fails `pnpm lint` or `pnpm typecheck`.
   <!-- 2026-11-24: "remove any em/en dashes from the site texts add it to the desig nmd guideliens too" -->
 
 - **Agent skill files (`skills/**/*.md`) have no emoji, no `---` rules outside
-  the frontmatter and no blockquotes (check).**
+  the frontmatter and no blockquotes (check). The one exception: the three
+  importance circles (red, yellow, white) in a review table's Importance column,
+  always with their word beside them (Must, Should, Minor).**
   Why: the skill is read as formatted text in "View skill" and by agents;
-  decoration is noise for both.
-  <!-- 2026-11-24: "remove any emojis, dividers, or quote blocks from the skill" -->
+  decoration is noise for both. The circles are not decoration: they let a
+  long findings table be scanned by importance at a glance.
+  <!-- 2026-11-24: "remove any emojis, dividers, or quote blocks from the skill" · 2026-12-07: "first column will be importance and it will be colored, just like the colored circle emoji with a label … red, yellow, and then gray" -->

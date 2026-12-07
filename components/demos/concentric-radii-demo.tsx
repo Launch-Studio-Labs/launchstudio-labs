@@ -13,6 +13,8 @@ import { Slider } from "@/components/ui/slider"
 import { cn } from "@/lib/utils"
 import {
   naiveConcentricRadius,
+  VISUAL_CONCENTRIC_MINIMUM,
+  VISUAL_CONCENTRIC_RATIO,
   visualConcentricRadius,
 } from "@/lib/visual-concentric-radius"
 
@@ -25,7 +27,8 @@ const DEFAULT_PADDING = 6
 /** The mic button's size. Fixed: only the radius and the padding move. */
 const SIZE = 28
 
-const OUTER_RANGE = { min: 0, max: 32, step: 0.1 }
+/** Whole pixels: nobody sets a radius of 4.3px, so the slider snaps. */
+const OUTER_RANGE = { min: 0, max: 32, step: 1 }
 /**
  * Runs past the default outer radius, so the cutoff can be seen, but stops at
  * 10: past that the padded field outgrows the loupe.
@@ -145,7 +148,7 @@ function Panel({
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-3 self-stretch rounded-lg border border-border bg-background p-4">
       <div className="flex items-center gap-2">
-          {/* size-4 pairs with text-sm: the icon matches the cap height. */}
+        {/* size-4 pairs with text-sm: the icon matches the cap height. */}
         {good ? (
           <CheckCircleIcon
             weight="fill"
@@ -167,10 +170,43 @@ function Panel({
   )
 }
 
+/**
+ * The thumb's width: its label is held to 28px between 10px of padding each
+ * side, so the thumb never changes size and a mark can be set exactly where
+ * the thumb's centre lands.
+ */
+const THUMB_WIDTH = 48
+
+/**
+ * Where on the outer slider the two rules change, for a given padding: the
+ * point the textbook radius reaches 0, and the point the two rules meet.
+ * Under the first the padding is past the outer radius; past the second there
+ * is nothing left to see.
+ */
+function outerMarks(padding: number) {
+  if (padding <= 0) return []
+  return [padding, Math.max(padding * 2, padding + VISUAL_CONCENTRIC_MINIMUM)]
+}
+
+/**
+ * The same two points on the padding slider, for a given outer radius: the
+ * last padding the two rules still agree on, and the padding that takes the
+ * textbook radius to 0.
+ */
+function paddingMarks(outer: number) {
+  if (outer <= 0) return []
+  const floor = Math.max(
+    outer * VISUAL_CONCENTRIC_RATIO,
+    Math.min(VISUAL_CONCENTRIC_MINIMUM, outer)
+  )
+  return [Math.floor(outer - floor), outer]
+}
+
 function ControlRow({
   label,
   value,
   range,
+  marks = [],
   disabled,
   onChange,
   children,
@@ -178,10 +214,16 @@ function ControlRow({
   label: string
   value: number
   range: { min: number; max: number; step: number }
+  /** Values worth dragging to, shown as dots under the track. No labels. */
+  marks?: number[]
   disabled?: boolean
   onChange: (value: number) => void
   children?: React.ReactNode
 }) {
+  // Only marks the thumb can reach, each once, and not the track's own start.
+  const shown = Array.from(new Set(marks)).filter(
+    (mark) => mark > range.min && mark <= range.max
+  )
   return (
     <>
       <span
@@ -192,18 +234,34 @@ function ControlRow({
       >
         {label}
       </span>
-      <Slider
-        aria-label={label}
-        {...range}
-        value={[value]}
-        disabled={disabled}
-        onValueChange={(next) => onChange(sliderValue(next))}
-        thumbLabel={
-          <span className="text-[10px] font-medium tracking-wide uppercase tabular-nums">
-            {disabled ? "full" : `${Number(value.toFixed(1))}px`}
-          </span>
-        }
-      />
+      <div className="relative">
+        <Slider
+          aria-label={label}
+          {...range}
+          value={[value]}
+          disabled={disabled}
+          onValueChange={(next) => onChange(sliderValue(next))}
+          thumbLabel={
+            <span className="inline-block w-7 text-center text-[10px] font-medium tracking-wide uppercase tabular-nums">
+              {disabled ? "full" : `${Number(value.toFixed(1))}px`}
+            </span>
+          }
+        />
+        {/* Quiet guidance: a dot under the track at each value where the two
+            rules change. The thumb covers a dot when it sits on it. They move
+            as the other slider does, and say nothing a screen reader needs. */}
+        {!disabled &&
+          shown.map((mark) => (
+            <span
+              key={mark}
+              aria-hidden="true"
+              style={{
+                left: `calc(${THUMB_WIDTH / 2}px + (100% - ${THUMB_WIDTH}px) * ${(mark - range.min) / (range.max - range.min)})`,
+              }}
+              className="pointer-events-none absolute top-[calc(50%+7px)] size-[3px] -translate-x-1/2 rounded-full bg-foreground/30"
+            />
+          ))}
+      </div>
       {/* Every row fills the third column, so the tracks end together. */}
       <div className="flex justify-end">{children}</div>
     </>
@@ -246,12 +304,7 @@ export function ConcentricRadiiDemo({
             inner={naiveShown}
             {...field}
           />
-          <Panel
-            label="Visual"
-            good
-            inner={visualShown}
-            {...field}
-          />
+          <Panel label="Visual" good inner={visualShown} {...field} />
         </div>
       </DemoFrame>
 
@@ -260,12 +313,14 @@ export function ConcentricRadiiDemo({
           label="Outer"
           value={outer}
           range={OUTER_RANGE}
+          marks={outerMarks(padding)}
           onChange={setOuter}
         />
         <ControlRow
           label="Padding"
           value={padding}
           range={PADDING_RANGE}
+          marks={paddingMarks(outer)}
           onChange={setPadding}
         />
       </div>

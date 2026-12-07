@@ -34,7 +34,7 @@ export function PlaygroundSidebar({
 
   return (
     <Sidebar className="group-data-[side=left]:border-r-0 group-data-[side=right]:border-l-0">
-      <SidebarContent>
+      <SidebarContent role="navigation" aria-label="Demos">
         <SidebarGroup className="px-4 pt-8">
           <SidebarGroupContent>
             <SidebarMenu>

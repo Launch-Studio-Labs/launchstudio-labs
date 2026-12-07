@@ -1,8 +1,10 @@
 "use client"
 
 import { useState, type CSSProperties, type ReactNode } from "react"
+import { usePathname } from "next/navigation"
 
 import { DemoFrameProvider } from "@/components/demos/demo-frame"
+import { getDemo } from "@/components/demos/registry"
 import { PlaygroundSidebar } from "@/components/playground-sidebar"
 import {
   SidebarInset,
@@ -22,6 +24,7 @@ import {
  */
 export function PlaygroundShell({ children }: { children: ReactNode }) {
   const [framed, setFramed] = useState(true)
+  const demo = getDemo(usePathname().split("/").pop() ?? "")
 
   return (
     <SidebarProvider
@@ -36,6 +39,11 @@ export function PlaygroundShell({ children }: { children: ReactNode }) {
       <PlaygroundSidebar framed={framed} onFramedChange={setFramed} />
       <SidebarInset className="h-svh min-h-0 overflow-y-auto">
         <SidebarTrigger className="absolute top-6 left-5 z-10 size-10 md:hidden" />
+        {/* The canvas shows no title, so a capture holds only the demo. A
+            screen reader still needs one: the page's name, visually hidden.
+            PageHeader is for docs pages, hence the exception. */}
+        {/* eslint-disable-next-line no-restricted-syntax */}
+        <h1 className="sr-only">{demo ? demo.title : "Playground"}</h1>
         {/*
           Held at the top, not centred. A centred demo moves half of every
           height change, so the controls above the box would drift the moment

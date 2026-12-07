@@ -1,6 +1,6 @@
 import { BodyCopyDemo } from "@/components/demos/body-copy-demo"
 import { MeasureDemo } from "@/components/demos/measure-demo"
-import { PageHeader } from "@/components/page-header"
+import { PageIntro } from "@/components/page-header"
 import { Prose } from "@/components/prose"
 import { Separator } from "@/components/ui/separator"
 
@@ -33,12 +33,9 @@ const CARD_INTRO =
 export function TypographyShowcase() {
   return (
     <>
-      <PageHeader href="/typography" />
-
-      <Prose
-        className="labs-enter labs-enter-delay-2"
-        paragraphs={LINE_HEIGHT_NOTES}
-      />
+      <PageIntro href="/typography">
+        <Prose paragraphs={LINE_HEIGHT_NOTES} />
+      </PageIntro>
 
       <Prose
         className="labs-enter labs-enter-delay-2"

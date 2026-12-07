@@ -1,5 +1,5 @@
-# The root opens on the first docs page.
-/ /dictation-input 307
+# The root opens on the first listed docs page (homeHref in app/(docs)/pages.ts).
+/ /typography 307
 
 # The bare playground route opens on the first demo in components/demos/registry.ts.
 /playground /playground/dictation-input 307

@@ -11,7 +11,7 @@ export function HandFormula({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "flex min-w-0 flex-col font-hand text-[28px] leading-normal font-medium tracking-[-0.02em] text-[#272624] italic",
+        "flex min-w-0 flex-col font-hand text-[28px] leading-normal font-medium tracking-[-0.02em] text-[#272624] italic dark:text-[#ecebe8]",
         className
       )}
       {...props}
@@ -46,7 +46,13 @@ export function HandTerm({
 }: { term: keyof typeof TERMS } & ComponentProps<"span">) {
   return (
     <span
-      className={cn("box-decoration-clone", TERMS[term], className)}
+      className={cn(
+        // The marker is a light band, so on the dark theme it runs the full
+        // height of the word and the ink keeps its contrast.
+        "box-decoration-clone dark:rounded-[3px] dark:bg-size-[100%_250%] dark:bg-bottom",
+        TERMS[term],
+        className
+      )}
       {...props}
     />
   )

@@ -110,7 +110,7 @@ export function DocsToc({
     if (!content) return
     const id = window.setTimeout(() => {
       setItems(collectHeadings(content))
-      setRoot(content.closest<HTMLElement>("[data-slot=sidebar-inset]"))
+      setRoot(content.closest<HTMLElement>("[data-slot=shell-scroll]"))
     }, 0)
     return () => window.clearTimeout(id)
   }, [pathname, contentRef])
@@ -133,7 +133,7 @@ export function DocsToc({
           data-active={item.id === active}
           data-depth={item.depth}
           aria-current={item.id === active ? "location" : undefined}
-          className="text-[0.8rem] text-muted-foreground transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:text-foreground data-[depth=3]:pl-4"
+          className="relative text-[0.8rem] text-muted-foreground transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:text-foreground data-[depth=3]:pl-4 pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-1 pointer-coarse:before:content-['']"
         >
           {item.title}
         </a>

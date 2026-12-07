@@ -261,7 +261,7 @@ export function MeasureDemo({ className, ...props }: ComponentProps<"div">) {
             <span
               className={cn(
                 "text-[10px] font-medium tracking-wide uppercase tabular-nums transition-colors",
-                inRange ? "text-in-range" : "text-muted-foreground"
+                inRange ? "text-in-range-text" : "text-muted-foreground"
               )}
             >
               {Math.round(textWidth)}px

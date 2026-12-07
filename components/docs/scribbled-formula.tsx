@@ -31,8 +31,8 @@ export type Scribble = {
 const SCALE = 28 / 23
 
 /** Pencil: the hand font, upright, a shade lighter than the formula's ink. */
-const PENCIL =
-  "font-hand text-[22px] leading-[1.2] font-medium tracking-normal text-[#6f6c66] not-italic"
+export const PENCIL =
+  "font-hand text-[22px] leading-[1.2] font-medium tracking-normal text-[#6f6c66] not-italic dark:text-[#a8a59f]"
 
 /**
  * A formula with margin notes. `room` is the space kept above and below the
@@ -52,10 +52,7 @@ export function ScribbledFormula({
   example?: ReactNode
 } & ComponentProps<"figure">) {
   return (
-    <figure
-      className={cn("flex min-w-0 flex-col gap-3", className)}
-      {...props}
-    >
+    <figure className={cn("flex min-w-0 flex-col gap-3", className)} {...props}>
       <div
         style={
           {
@@ -119,11 +116,10 @@ export function ScribbleAnchor({
           width="1"
           height="1"
           fill="none"
-          stroke="#6f6c66"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="pointer-events-none absolute top-0 left-0 hidden overflow-visible sm:block"
+          className="pointer-events-none absolute top-0 left-0 hidden overflow-visible stroke-[#6f6c66] sm:block dark:stroke-[#a8a59f]"
         >
           <g transform={`scale(${SCALE})`}>
             {arrow.map((d) => (
