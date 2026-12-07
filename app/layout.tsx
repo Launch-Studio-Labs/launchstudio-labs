@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Caveat, Geist, Geist_Mono, Lora } from "next/font/google"
 
 import "./globals.css"
+import { pageTitle } from "@/app/(docs)/pages"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 
@@ -20,11 +21,11 @@ const fontHand = Caveat({ subsets: ["latin"], variable: "--font-hand-family" })
 export const metadata: Metadata = {
   // The site's own name and pitch. Every page overrides both with its own,
   // built from the title it carries in the page list.
-  title: "Launch Studio Labs",
+  title: pageTitle("Labs"),
   description: "Carefully made interface pieces for ambitious products.",
   metadataBase: new URL("https://labs.launchstudio.space"),
   openGraph: {
-    title: "Launch Studio Labs",
+    title: pageTitle("Labs"),
     description: "Carefully made interface pieces for ambitious products.",
     url: "/",
     siteName: "Launch Studio Labs",

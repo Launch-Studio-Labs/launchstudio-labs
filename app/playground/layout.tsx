@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
+import { pageTitle } from "@/app/(docs)/pages"
 import { PlaygroundShell } from "@/components/playground-shell"
 
 /**
@@ -8,7 +9,7 @@ import { PlaygroundShell } from "@/components/playground-shell"
  * is a workbench, not a page of the site.
  */
 export const metadata: Metadata = {
-  title: "Playground · Launch Studio Labs",
+  title: pageTitle("Playground"),
   robots: { index: false, follow: false },
 }
 

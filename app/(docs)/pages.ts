@@ -51,9 +51,17 @@ export const navPages = (Object.entries(docsPages) as [DocsHref, DocsPage][])
 /** Where the root and the logo lead: the first listed page. */
 export const homeHref = navPages[0].href
 
-const SITE_NAME = "Launch Studio Labs"
+/** The studio's name, as every title on launchstudio.space ends with it. */
+export const SITE_NAME = "Launch Studio"
 
-/** What the browser tab reads: the page's own title, then the site's. */
+/**
+ * What the browser tab reads: the page's own title, then the studio's, in the
+ * main site's format ("Our work | Launch Studio").
+ */
+export function pageTitle(name: string) {
+  return `${name} | ${SITE_NAME}`
+}
+
 export function docsTitle(href: DocsHref) {
-  return `${docsPages[href].title} · ${SITE_NAME}`
+  return pageTitle(docsPages[href].title)
 }
