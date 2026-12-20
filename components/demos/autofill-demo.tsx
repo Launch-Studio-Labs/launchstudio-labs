@@ -4,7 +4,6 @@ import { useState, type ComponentProps, type CSSProperties } from "react"
 
 import { EXAMPLE_BOX } from "@/components/demos/accessibility-demo"
 import { DemoFrame } from "@/components/demos/demo-frame"
-import { PENCIL } from "@/components/docs/scribbled-formula"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -35,8 +34,6 @@ export type AutofillCase = {
   /** Names the little form, for screen readers. */
   name: string
   fields: Field[]
-  /** The pencil note on what autofill does with it. */
-  note: string
 }
 
 const EMAIL: AutofillCase = {
@@ -50,7 +47,6 @@ const EMAIL: AutofillCase = {
       fill: "jane@example.com",
     },
   ],
-  note: "offers your email",
 }
 
 const SIGN_IN: AutofillCase = {
@@ -68,7 +64,6 @@ const SIGN_IN: AutofillCase = {
       masked: true,
     },
   ],
-  note: "fills both",
 }
 
 const NEW_PASSWORD: AutofillCase = {
@@ -86,7 +81,6 @@ const NEW_PASSWORD: AutofillCase = {
       masked: true,
     },
   ],
-  note: "suggests a strong one",
 }
 
 const ONE_TIME_CODE: AutofillCase = {
@@ -100,7 +94,6 @@ const ONE_TIME_CODE: AutofillCase = {
       slots: 6,
     },
   ],
-  note: "every digit, one tap",
 }
 
 const CARD: AutofillCase = {
@@ -125,7 +118,6 @@ const CARD: AutofillCase = {
       fill: "123",
     },
   ],
-  note: "fills the whole card",
 }
 
 const CONTACT: AutofillCase = {
@@ -148,7 +140,6 @@ const CONTACT: AutofillCase = {
       fill: "Appleseed Studio",
     },
   ],
-  note: "fills all three",
 }
 
 const ADDRESS: AutofillCase = {
@@ -177,7 +168,6 @@ const ADDRESS: AutofillCase = {
       fill: "United States",
     },
   ],
-  note: "the whole address, 0 kept",
 }
 
 const LEAVE_ALONE: AutofillCase = {
@@ -194,7 +184,6 @@ const LEAVE_ALONE: AutofillCase = {
       fill: null,
     },
   ],
-  note: "left alone, as it should be",
 }
 
 /** What autofill paints a filled field with: Chrome's pale blue. */
@@ -316,13 +305,15 @@ function FakeField({
 /** What the status line reads out after a fill, for screen readers. */
 function announce(item: AutofillCase) {
   const filled = item.fields.filter((field) => field.fill !== null).length
-  return `Autofill filled ${filled} of ${item.fields.length} fields: ${item.note}.`
+  return filled
+    ? `Autofill filled ${filled} of ${item.fields.length} fields.`
+    : "Autofill left these fields alone."
 }
 
 /**
- * A drawn form in a box. Along the bottom, the pencil note on the left and
- * the Autofill button on the right, which plays what a password manager
- * fills and clears it again. Nothing changes size when it does.
+ * A drawn form in a box, with the Autofill button along the bottom on the
+ * left, under the fields it fills. It plays what a password manager fills
+ * and clears it again. Nothing changes size when it does.
  */
 export function AutofillSpecimen({
   item,
@@ -348,10 +339,7 @@ export function AutofillSpecimen({
           />
         ))}
       </div>
-      <div className="flex items-center justify-between gap-3">
-        <span aria-hidden className={cn(PENCIL, "min-w-0")}>
-          {item.note}
-        </span>
+      <div className="flex">
         <Button
           size="xs"
           variant="outline"
