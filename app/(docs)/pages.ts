@@ -39,6 +39,11 @@ export const docsPages = {
     section: "Practices",
     nav: "Accessibility",
   },
+  "/autofill": {
+    title: "Autofill",
+    section: "Practices",
+    nav: "Autofill",
+  },
 } as const satisfies Record<string, DocsPage>
 
 export type DocsHref = keyof typeof docsPages
