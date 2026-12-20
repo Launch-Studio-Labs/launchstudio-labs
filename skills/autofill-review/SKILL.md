@@ -25,9 +25,12 @@ Nothing else is in scope.
    password fields use `autocomplete="new-password"`, so the manager offers a
    strong password and saves it. Password rules go in `minlength`,
    `maxlength` and `passwordrules`, not only in helper text.
-4. **One-time code**: one field with `autocomplete="one-time-code"`,
-   `inputmode="numeric"`, `pattern="[0-9]*"` and `type="text"`, so an SMS or
-   authenticator code fills every digit in one go.
+4. **One-time code**: the slots (usually six) carry
+   `autocomplete="one-time-code"` and `inputmode="numeric"`, and take a whole
+   code at once from SMS autofill, an authenticator or a paste, so it fills
+   every slot in one go. Keyboard focus, backspace and arrows move between
+   slots. A hand-rolled input that misses this is replaced with an
+   established OTP primitive.
 5. **Payment card**: `cc-name`, `cc-number`, `cc-exp` (or `cc-exp-month`
    and `cc-exp-year`), `cc-csc`, with `inputmode="numeric"` on number and
    code. Never `type="number"`.
@@ -108,11 +111,30 @@ settings, search). Then look for:
 - No `autocomplete="one-time-code"`.
 - `type="number"`: drops leading zeros, adds spinners and ignores
   `maxlength`.
-- Segmented boxes (six inputs of one digit each) with no shared handling.
-  iOS and macOS fill the code into the focused field only, so the code lands
-  in the first box. Prefer one input styled as boxes. If the boxes stay, the
-  first one has `autocomplete="one-time-code"` and no `maxlength`, and its
-  `input` or `paste` handler spreads the digits across the rest.
+- Keep the slots. Multi-slot inputs are fine and expected; never suggest
+  collapsing them into one plain text field. Check that the slot input:
+  - has `autocomplete="one-time-code"` and `inputmode="numeric"` on the
+    element that receives focus first (or on its one hidden input);
+  - takes a full code: iOS and macOS put the whole code into the focused
+    field, and a paste arrives as one string, so a slot with `maxlength="1"`
+    and no handler keeps the first digit and drops the rest;
+  - moves focus on its own: forward as digits arrive, back on backspace, and
+    with the arrow keys;
+  - reads as one field to a screen reader, with one label for the group.
+- A hand-rolled set of one-digit inputs that fails any of these: recommend
+  replacing it with an established OTP primitive rather than patching it,
+  because autofill, paste, focus and accessibility are easy to get wrong
+  together. Use what the project already has; otherwise, for React:
+  - Base UI OTP Field: https://base-ui.com/react/components/otp-field
+    (shadcn's input is built on Base UI)
+  - Radix One-Time Password Field:
+    https://www.radix-ui.com/primitives/docs/components/one-time-password-field
+  - input-otp: https://input-otp.rodz.dev/
+  - For Vue, Solid or Svelte, Ark UI Pin Input:
+    https://ark-ui.com/docs/components/pin-input
+- A primitive that is already in use but not passed
+  `autocomplete="one-time-code"` (where it does not set it itself) is a
+  one-line fix, not a replacement.
 - If the project sends the code by SMS, the message can end with
   `@example.com #123456` (the site's domain, then the code) so the phone
   offers it only on that site. Mention it as a note; do not change the SMS.
@@ -256,7 +278,8 @@ approval. Answer the question and wait again.
 
 - Apply only the approved rows.
 - Change attributes, not looks. Keep the component structure, class names,
-  styles and validation. No new dependencies.
+  styles and validation. No new dependencies, except an OTP primitive the
+  user approved (see below).
 - Prefer the shared source. Fix a wrapper once (pass `autoComplete`,
   `type`, `inputMode`, `name` and the rest through to the element) instead of
   patching every form.
@@ -269,8 +292,11 @@ approval. Answer the question and wait again.
 - When `type="number"` becomes `type="text"`, add `inputmode="numeric"` and
   keep any validation as a `pattern` or in the existing validator, so the
   phone keyboard and the checks stay the same.
-- When segmented OTP boxes stay, make the first box take a full code and
-  spread it, rather than rewriting the component.
+- Replacing a hand-rolled OTP input with a primitive is a fix like any
+  other: only when approved, keeping the slot count, the styling and the
+  submit handler. If the user does not approve a new dependency, add the
+  missing attributes and a paste and `input` handler that spreads a full
+  code across the slots instead.
 - When a field is moved into a `<form>`, prevent the default submit in the
   existing handler so the page does not reload.
 
@@ -289,9 +315,10 @@ values; anything else is ignored.
 <input type="password" name="new-password" autocomplete="new-password"
   minlength="12" passwordrules="minlength: 12; required: lower; required: upper; required: digit;">
 
-<!-- One-time code -->
+<!-- One-time code: what a slot input renders under the hood. Prefer a
+     primitive (Base UI, Radix, input-otp) that does this for you. -->
 <input type="text" name="code" autocomplete="one-time-code"
-  inputmode="numeric" pattern="[0-9]*">
+  inputmode="numeric" pattern="[0-9]*" maxlength="6">
 
 <!-- Contact -->
 <input type="text" name="name" autocomplete="name">

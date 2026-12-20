@@ -68,7 +68,7 @@ function Specimen({
 }
 
 /** A tick or a cross, drawn loose. The row's label carries the verdict. */
-export function Mark({ good }: { good: boolean }) {
+function Mark({ good }: { good: boolean }) {
   return (
     <svg
       aria-hidden="true"

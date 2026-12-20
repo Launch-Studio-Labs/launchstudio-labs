@@ -1,6 +1,6 @@
 "use client"
 
-import type { ComponentType } from "react"
+import type { ComponentType, ReactNode } from "react"
 
 import {
   AddressSpecimen,
@@ -14,7 +14,7 @@ import {
 } from "@/components/demos/autofill-demo"
 import { JumpButton } from "@/components/docs/jump-button"
 import { PromptCard } from "@/components/docs/prompt-card"
-import { Section } from "@/components/docs/section"
+import { Code, Section } from "@/components/docs/section"
 import { Steps } from "@/components/docs/steps"
 import { PageIntro } from "@/components/page-header"
 import { Prose } from "@/components/prose"
@@ -25,6 +25,59 @@ const INTRO = [
   "Browsers and password managers fill a form by reading a few attributes on each field. Tag them right and **people sign in, pay and get things delivered without typing a thing**.",
 ]
 
+const LINK =
+  "font-medium text-foreground underline decoration-foreground/20 underline-offset-2 hover:decoration-foreground/60"
+
+/** The OTP primitives worth reaching for, each checked against its docs. */
+const OTP_PRIMITIVES = [
+  { name: "Base UI", href: "https://base-ui.com/react/components/otp-field" },
+  {
+    name: "Radix",
+    href: "https://www.radix-ui.com/primitives/docs/components/one-time-password-field",
+  },
+  { name: "input-otp", href: "https://input-otp.rodz.dev/" },
+]
+
+function ExternalLink({
+  href,
+  children,
+}: {
+  href: string
+  children: ReactNode
+}) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={LINK}>
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  )
+}
+
+/**
+ * The one item with links in it, so it is written out rather than passed as
+ * a string with markers.
+ */
+function OneTimeCodeWhy() {
+  return (
+    <Prose>
+      <p>
+        With <Code>autocomplete=&quot;one-time-code&quot;</Code> and{" "}
+        <Code>inputmode=&quot;numeric&quot;</Code>, the code from a text message
+        or an authenticator shows up above the keyboard and fills every slot in
+        one tap. Slots that paste, step back and fill on their own are harder
+        than they look, so use a primitive that already gets it right:{" "}
+        {OTP_PRIMITIVES.map(({ name, href }, index) => (
+          <span key={name}>
+            {index > 0 && (index === OTP_PRIMITIVES.length - 1 ? " or " : ", ")}
+            <ExternalLink href={href}>{name}</ExternalLink>
+          </span>
+        ))}
+        .
+      </p>
+    </Prose>
+  )
+}
+
 /**
  * The whole page: a name, a few plain sentences of why, and a specimen you
  * can autofill. Written the way you would say it out loud. It is a list to
@@ -32,7 +85,8 @@ const INTRO = [
  */
 const ITEMS: {
   title: string
-  why: string
+  /** A paragraph with markers, or the whole paragraph when it has links. */
+  why: string | ReactNode
   specimen: ComponentType
 }[] = [
   {
@@ -52,7 +106,7 @@ const ITEMS: {
   },
   {
     title: "One-time codes",
-    why: 'With `autocomplete="one-time-code"` the code from a text message or an authenticator shows up above the keyboard and fills in one tap. Six separate boxes only catch the first digit, unless they pass the rest along.',
+    why: <OneTimeCodeWhy />,
     specimen: OneTimeCodeSpecimen,
   },
   {
@@ -133,7 +187,7 @@ export function AutofillShowcase({ skill }: { skill: string }) {
                 <h2 className="text-sm leading-5 font-medium tracking-tight">
                   {title}
                 </h2>
-                <Prose paragraphs={[why]} />
+                {typeof why === "string" ? <Prose paragraphs={[why]} /> : why}
               </div>
               <Specimen />
             </div>
