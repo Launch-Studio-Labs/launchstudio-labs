@@ -9,7 +9,7 @@
     "build:preview": "shadcn build && NEXT_STATIC_EXPORT=1 next build",
     "registry:build": "shadcn build",
     "start": "next start",
-    "lint": "eslint && node scripts/check-skills.mjs",
+    "lint": "eslint --cache --cache-location .next/cache/eslint/ && node scripts/check-skills.mjs",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit"
   },
