@@ -1,3 +1,4 @@
+import { availableParallelism } from "node:os"
 import type { NextConfig } from "next"
 
 /**
@@ -9,6 +10,11 @@ const staticExport = process.env.NEXT_STATIC_EXPORT === "1"
 const nextConfig: NextConfig = {
   // The dev preview reaches this server over Tailscale, not localhost.
   allowedDevOrigins: ["*.tail3d6805.ts.net"],
+  // Next defaults to one build worker per core minus one, up to the page count.
+  // Four is plenty for a site this size and keeps shared machines responsive.
+  experimental: {
+    cpus: Math.min(4, Math.max(1, availableParallelism() - 1)),
+  },
   ...(staticExport
     ? {
         output: "export" as const,

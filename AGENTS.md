@@ -74,6 +74,17 @@ and never leans on the page around it:
 The playground is unlisted: no nav links to it, and it asks search engines to
 keep out.
 
+## Checks
+
+While iterating, run the cheap checks:
+
+- `pnpm typecheck` for types.
+- `pnpm exec eslint <changed files>` for lint. `pnpm lint` covers the whole repo
+  and the skill files; run it once before you hand work over.
+
+`pnpm build` runs `shadcn build && next build`. Use it only for registry or
+export work, or when the build itself is what you're testing, not to check types.
+
 <!-- BEGIN:nextjs-agent-rules -->
 # This is NOT the Next.js you know
 
