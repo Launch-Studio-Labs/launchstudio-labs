@@ -13,12 +13,15 @@ export function Section({
   description,
   className,
   children,
+  unlisted,
 }: {
   id?: string
   title: string
   description?: string
   className?: string
   children: ReactNode
+  /** Keeps the heading out of "On This Page". */
+  unlisted?: boolean
 }) {
   const heading = (
     <h2 className="text-base leading-5 font-medium tracking-tight">{title}</h2>
@@ -26,6 +29,7 @@ export function Section({
   return (
     <section
       id={id}
+      data-toc-ignore={unlisted ? "" : undefined}
       // Lands with room above the heading, not flush to the top edge.
       className={cn("flex scroll-mt-12 flex-col gap-6", className)}
     >

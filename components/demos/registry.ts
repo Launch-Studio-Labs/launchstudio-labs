@@ -4,6 +4,8 @@ import { AccessibilityDemo } from "@/components/demos/accessibility-demo"
 import { AutofillDemo } from "@/components/demos/autofill-demo"
 import { BodyCopyDemo } from "@/components/demos/body-copy-demo"
 import { ConcentricRadiiDemo } from "@/components/demos/concentric-radii-demo"
+import { LabelInsetDemo } from "@/components/demos/label-inset-demo"
+import { LabelInsetExamplesDemo } from "@/components/demos/label-inset-examples-demo"
 import { MeasureDemo } from "@/components/demos/measure-demo"
 import { DictationInputDemo } from "@/components/demos/dictation-input-demo"
 
@@ -40,6 +42,16 @@ export const demos: Demo[] = [
     id: "concentric-radii",
     title: "Concentric radii",
     component: ConcentricRadiiDemo,
+  },
+  {
+    id: "label-inset",
+    title: "Label inset",
+    component: LabelInsetDemo,
+  },
+  {
+    id: "label-inset-examples",
+    title: "Label inset examples",
+    component: LabelInsetExamplesDemo,
   },
   {
     id: "accessibility",

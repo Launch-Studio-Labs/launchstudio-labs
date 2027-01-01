@@ -34,6 +34,11 @@ export const docsPages = {
     section: "Practices",
     nav: "Radii",
   },
+  "/label-inset": {
+    title: "Optical label inset",
+    section: "Practices",
+    nav: "Labels",
+  },
   "/accessibility": {
     title: "Accessibility",
     section: "Practices",

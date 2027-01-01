@@ -35,6 +35,10 @@ const TERMS = {
     "text-[#9a4316] bg-[linear-gradient(183deg,transparent_60%,#ffd3a8_62%,#ffd3a8_89%,transparent_91%)]",
   padding:
     "text-[#246448] bg-[linear-gradient(177deg,transparent_60%,#d4eddb_62%,#d4eddb_89%,transparent_91%)]",
+  radius:
+    "text-[#9a4316] bg-[linear-gradient(183deg,transparent_60%,#ffd3a8_62%,#ffd3a8_89%,transparent_91%)]",
+  inset:
+    "text-[#a3195b] bg-[linear-gradient(177deg,transparent_60%,#ffd6e6_62%,#ffd6e6_89%,transparent_91%)]",
   floor:
     "text-[#7a5b07] bg-[linear-gradient(182deg,transparent_60%,#fbe8a6_62%,#fbe8a6_89%,transparent_91%)]",
 }
