@@ -35,9 +35,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         Decided in CSS, not by the list itself: the list appears after
         hydration, and waiting for it would slide the column sideways on
         load. "Two sections, a later one headed" is the list's own rule
-        (two or more headings) as the stylesheet can see it.
+        (two or more headings) as the stylesheet can see it, and like the
+        list it passes over sections marked data-toc-ignore.
       */}
-      <div className="relative px-5 pt-6 pb-8 sm:px-8 lg:px-12 lg:pb-12 xl:has-[section~section_h2]:pr-[15.5rem]">
+      <div className="relative px-5 pt-6 pb-8 sm:px-8 lg:px-12 lg:pb-12 xl:has-[section:not([data-toc-ignore])~section:not([data-toc-ignore])_h2]:pr-[15.5rem]">
         <AppNav />
         {/*
           Every page reads at the same measure: children land in the centre
