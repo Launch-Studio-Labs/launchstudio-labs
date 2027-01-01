@@ -31,6 +31,9 @@
   --color-destructive: var(--destructive);
   --color-in-range: var(--in-range);
   --color-in-range-text: var(--in-range-text);
+  --color-guide-exact: var(--guide-exact);
+  --color-guide-pi: var(--guide-pi);
+  --color-guide-third: var(--guide-third);
   --color-switch-off: var(--switch-off);
 
   /* Morphing on screen wants acceleration at both ends, and the built-in
@@ -119,6 +122,11 @@
      #00833b is 4.6:1. (#1bac60, the first pick, was 2.8:1.) */
   --in-range: #00a54c;
   --in-range-text: #00833b;
+  /* The three label-inset rules, one ink each (/label-inset). All three pass
+     4.5:1 as text on the substrate, on white and on muted. */
+  --guide-exact: #c81e6a;
+  --guide-pi: #2a5bd7;
+  --guide-third: #ad4a08;
   /* An off switch's track, as light as it can go: the lightest gray that
      still reaches 3:1 on the substrate (3.03:1), and 3.2:1 against the
      white thumb. */
@@ -142,6 +150,9 @@
 }
 
 .dark {
+  --guide-exact: #ff85b3;
+  --guide-pi: #8db1ff;
+  --guide-third: #ffa561;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --body: var(--muted-foreground);
