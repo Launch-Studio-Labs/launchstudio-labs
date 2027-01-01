@@ -10,6 +10,7 @@ import {
 import { CreditCardIcon } from "@phosphor-icons/react"
 
 import { DemoFrame } from "@/components/demos/demo-frame"
+import { SEGMENT } from "@/components/demos/label-inset-demo"
 import { Separator } from "@/components/ui/separator"
 import { Switch } from "@/components/ui/switch"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -25,10 +26,10 @@ import { cn } from "@/lib/utils"
  * flip, so the two controls under the frame are the only things to focus.
  */
 
-/** The alignments on offer: the naive one and the rule, not its shorthands. */
+/** The alignments on offer: the naive one and the rule. */
 const ALIGNMENTS = [
   { method: "flush", text: "Flush" },
-  { method: "exact", text: "Optical" },
+  { method: "exact", text: "45° point" },
 ] as const satisfies readonly { method: LabelInsetMethod; text: string }[]
 
 type Alignment = (typeof ALIGNMENTS)[number]["method"]
@@ -340,8 +341,9 @@ export function LabelInsetExamplesDemo({
       <div className="flex items-center justify-between gap-4">
         <ToggleGroup
           aria-label="Label alignment"
+          variant="outline"
           size="sm"
-          spacing={1}
+          spacing={0}
           value={[method]}
           onValueChange={(next) => {
             // Single choice: ignore the click that would clear it.
@@ -350,11 +352,7 @@ export function LabelInsetExamplesDemo({
           }}
         >
           {ALIGNMENTS.map(({ method: value, text }) => (
-            <ToggleGroupItem
-              key={value}
-              value={value}
-              className="px-2.5 text-xs"
-            >
+            <ToggleGroupItem key={value} value={value} className={SEGMENT}>
               {text}
             </ToggleGroupItem>
           ))}

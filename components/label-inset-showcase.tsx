@@ -33,11 +33,6 @@ const GEOMETRY = [
   "Halfway round the corner is the **45° point** of its arc. The arc's centre sits one radius in from the edge, and the 45° point sits `r × cos 45°` back out from the centre. The gap left over is the inset:",
 ]
 
-const SHORTCUTS = [
-  "Nobody divides by √2 in their head. The tip first went round as **radius divided by 3**, which lands at 48.2° on the arc. Dividing by π lands at 47.0°, close enough that it looks like the reason, but it is a coincidence: the corner is about the 45° point, not about circles and π.",
-  "All three agree to within a pixel until the radius gets big: at 24px they give 7.0, 7.6 and 8.0px. **Use 0.293 in code**, where the browser does the maths, and a third when you are nudging by hand in a design tool.",
-]
-
 const EXAMPLES = [
   "It is the same move wherever a label starts at the edge of something round: a title above a card, a field label above a pill, a section header above a grouped list. Switch between the two and watch the left edge.",
 ]
@@ -165,7 +160,6 @@ export function LabelInsetShowcase({ skill }: { skill: string }) {
             {"        "}≈ <HandTerm term="radius">r</HandTerm> × 0.293
           </HandFormulaLine>
         </HandFormula>
-        <Prose paragraphs={SHORTCUTS} />
       </Section>
 
       <Section
@@ -227,20 +221,19 @@ export function LabelInsetShowcase({ skill }: { skill: string }) {
       <Section title="Credit" className="labs-enter labs-enter-delay-3">
         <Prose>
           <p>
-            The tip is <strong>Alex Abraham</strong>&apos;s:{" "}
+            From posts by{" "}
             <ExternalLink href="https://x.com/alexabraham/status/2138323311671337395">
-              nudge the label in by the corner radius divided by 3
+              Alex Abraham
             </ExternalLink>
-            . <strong>@patcapulong</strong> pointed out that{" "}
+            ,{" "}
             <ExternalLink href="https://x.com/patcapulong/status/2138747039399981512">
-              the exact 45° point is r(1 − 1/√2)
-            </ExternalLink>
-            , and <strong>Justin Perea</strong> made{" "}
-            <ExternalLink href="https://x.com/JustinPerea/status/2138750102827421797">
-              the animated explainer
+              @patcapulong
             </ExternalLink>{" "}
-            that the explorer on this page is rebuilt from, comparing the three
-            at 45°, 47° and 48°.
+            and{" "}
+            <ExternalLink href="https://x.com/JustinPerea/status/2138750102827421797">
+              Justin Perea
+            </ExternalLink>
+            .
           </p>
         </Prose>
       </Section>

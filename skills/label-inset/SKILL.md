@@ -21,9 +21,6 @@ inset = r − r × cos 45° = r × (1 − 1/√2) ≈ r × 0.2929
   arc. The eye reads the edge from about halfway round, the 45° point,
   which sits `0.2929 × r` in. A label set flush with the flat edge looks
   like it hangs out past the corner.
-- `r / 3` is the shortcut for mental maths and for design tools. It lands
-  at 48° on the arc instead of 45°, which is 1px more at a 24px radius.
-  Use the exact factor in code.
 - A pill's radius is half its height, not `9999px`: a 44px tall pill field
   has `r = 22px`, so its label moves in 6.4px.
 
