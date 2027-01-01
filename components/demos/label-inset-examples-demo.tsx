@@ -7,7 +7,6 @@ import {
   type ComponentProps,
   type ReactNode,
 } from "react"
-import { CreditCardIcon } from "@phosphor-icons/react"
 
 import { DemoFrame } from "@/components/demos/demo-frame"
 import { SEGMENT } from "@/components/demos/label-inset-demo"
@@ -55,10 +54,6 @@ function PaymentCard() {
     // Tight gaps on purpose: two columns leave this row 195px, and the card
     // number and "Change" should both fit without truncating.
     <div className="flex items-center gap-2 p-4">
-      <CreditCardIcon
-        aria-hidden
-        className="size-5 shrink-0 text-muted-foreground"
-      />
       <div className="flex min-w-0 flex-1 flex-col">
         <span className="truncate text-sm">Visa ending 4242</span>
         <span className="truncate text-xs text-muted-foreground tabular-nums">
