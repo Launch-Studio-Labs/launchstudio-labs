@@ -43,11 +43,6 @@ const LABEL_GAP = 8
  */
 const GUIDE_OVERSHOOT = 4
 
-/** "7.0px", or a plain "0px": a decimal on nothing reads as false precision. */
-function formatInset(inset: number) {
-  return inset === 0 ? "0px" : `${inset.toFixed(1)}px`
-}
-
 /** A card on file. Centred on two lines, which clears the arc at 16px in. */
 function PaymentCard() {
   return (
@@ -222,8 +217,8 @@ function Guide({
 
 /**
  * A label over its container. The only place the alignment is worked out: the
- * container's corner, the label's nudge, the pink guide and the meta row all
- * come from the one radius, so they can't disagree.
+ * container's corner, the label's nudge and the pink guide all come from the
+ * one radius, so they can't disagree.
  */
 function Specimen({
   label,
@@ -247,7 +242,7 @@ function Specimen({
     <div
       role="group"
       aria-labelledby={labelId}
-      className="flex min-w-0 flex-col gap-4 rounded-lg border border-border bg-background p-4"
+      className="min-w-0 rounded-lg border border-border bg-background p-4"
     >
       <div style={{ gap: LABEL_GAP }} className="flex flex-col">
         <div className="relative flex">
@@ -285,18 +280,6 @@ function Specimen({
         >
           {children}
         </div>
-      </div>
-
-      {/* Pinned to the bottom, so the rows line up across a pair of panels. */}
-      <div className="mt-auto flex justify-between text-xs text-muted-foreground tabular-nums">
-        <span>r {radius}px</span>
-        {/* The value has a fixed slot: "inset" holds still as it changes. */}
-        <span>
-          inset{" "}
-          <span className="inline-block w-[5ch] text-right">
-            {formatInset(inset)}
-          </span>
-        </span>
       </div>
     </div>
   )
