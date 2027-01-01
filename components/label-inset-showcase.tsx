@@ -142,6 +142,7 @@ export function LabelInsetShowcase({ skill }: { skill: string }) {
       <Separator className="labs-enter labs-enter-delay-3" />
 
       <Section
+        unlisted
         id="geometry"
         title="Where 0.293 comes from"
         className="labs-enter labs-enter-delay-3"
@@ -163,6 +164,7 @@ export function LabelInsetShowcase({ skill }: { skill: string }) {
       </Section>
 
       <Section
+        unlisted
         id="examples"
         title="Examples"
         className="labs-enter labs-enter-delay-3"
@@ -172,6 +174,7 @@ export function LabelInsetShowcase({ skill }: { skill: string }) {
       </Section>
 
       <Section
+        unlisted
         id="exceptions"
         title="When to leave it flush"
         className="labs-enter labs-enter-delay-3"
@@ -182,6 +185,7 @@ export function LabelInsetShowcase({ skill }: { skill: string }) {
       <Separator className="labs-enter labs-enter-delay-3" />
 
       <Section
+        unlisted
         id="installation"
         title="Installation"
         className="labs-enter labs-enter-delay-3"
@@ -218,7 +222,11 @@ export function LabelInsetShowcase({ skill }: { skill: string }) {
         </Tabs>
       </Section>
 
-      <Section title="Credit" className="labs-enter labs-enter-delay-3">
+      <Section
+        unlisted
+        title="Credit"
+        className="labs-enter labs-enter-delay-3"
+      >
         <Prose>
           <p>
             From posts by{" "}
